@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Buscar Post{% endblock %}
+{% block content %}
+<h2>Buscar Post por título</h2>
+
+<form method="get">
+  {{ form.as_p }}
+  <button type="submit">Buscar</button>
+</form>
+
+{% if resultados is not None %}
+  <h3>Resultados</h3>
+  {% if resultados %}
+    <ul>
+      {% for post in resultados %}
+        <li>{{ post.titulo }} - {{ post.autor }} - {{ post.fecha }}</li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>No se encontraron resultados.</p>
+  {% endif %}
+{% endif %}
+{% endblock %}
